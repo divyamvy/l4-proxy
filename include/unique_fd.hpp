@@ -7,7 +7,8 @@ namespace l4 {
 
 class UniqueFd {
  public:
-  explicit UniqueFd(int fd = -1) noexcept : fd_(fd) {}
+  UniqueFd() noexcept = default;
+  explicit UniqueFd(int fd) noexcept : fd_(fd) {}
 
   ~UniqueFd() noexcept { reset(); }
 

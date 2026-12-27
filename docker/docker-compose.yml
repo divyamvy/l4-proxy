@@ -1,0 +1,12 @@
+services:
+  backend1:
+    image: hashicorp/http-echo:0.2.3
+    command: ["-listen=:5678", "-text=backend-1"]
+    ports:
+      - "127.0.0.1:9001:5678"
+
+  backend2:
+    image: hashicorp/http-echo:0.2.3
+    command: ["-listen=:5678", "-text=backend-2"]
+    ports:
+      - "127.0.0.1:9002:5678"

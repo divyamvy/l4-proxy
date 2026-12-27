@@ -12,6 +12,8 @@ if(ENABLE_SANITIZERS)
   add_link_options(-fsanitize=address,undefined)
 endif()
 
+find_package(Threads REQUIRED)
+
 add_library(project_warnings INTERFACE)
 target_compile_options(project_warnings INTERFACE
   -Wall -Wextra -Wpedantic -Werror
@@ -24,7 +26,7 @@ target_include_directories(l4_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_link_libraries(l4_core PRIVATE project_warnings)
 
 add_executable(l4_proxy src/main.cpp)
-target_link_libraries(l4_proxy PRIVATE l4_core project_warnings)
+target_link_libraries(l4_proxy PRIVATE l4_core Threads::Threads project_warnings)
 
 include(FetchContent)
 FetchContent_Declare(
